@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Blender backups and simulation caches
+*.blend1
+*.blend2
+*.blend@
+*.abc
+*.vdb
+
+# Render and intermediate directories (at any depth)
+frames/
+renders/
+output/
+tmp/
+
+# Render and media file formats
+*.exr
+*.wav
+*.flac
+*.mkv
+*.mp4
+*.mov
+*.part
+
+# Local tooling and caches
+.cache/
+.DS_Store
+Thumbs.db
