@@ -8,7 +8,8 @@ This repository is the home for the films and short demonstrations. It is not a 
 
 - Film III — The World That Listens: creative brief, timed storyboard, technical design, an executable master timeline, and a source-derived reference room profile.
 - Film I and Film II: source pointers only; neither has been migrated.
-- No Film III scene assets, audio mix, rendered frames, animatic, or final masters exist yet.
+- A 15-second technical vertical slice now has procedural audio and visual generators; its rendered output is being validated.
+- No full Film III animatic, final score, full-resolution scenes, or masters exist yet.
 - The reference room profile is not approved for production mixing until live channel identification is repeated through the intended playback path.
 
 ## Films
@@ -42,7 +43,7 @@ From the Film III directory:
     cd films/film3
     python3 -m unittest discover -s tests -v
 
-The current planning timeline is 150 seconds at 24 fps and 48 kHz: 3,600 video frames and 7,200,000 audio samples. The tests check sequence continuity, clock conversion, channel orders, and the reference room-profile mapping.
+The current planning timeline is 150 seconds at 24 fps and 48 kHz: 3,600 video frames and 7,200,000 audio samples. The tests check sequence continuity, clock conversion, channel orders, the reference room-profile map, and 3D panner behaviour.
 
 ## Asset and output policy
 

@@ -2,7 +2,7 @@
 
 ## M0 — Pre-production (current)
 
-**Deliverables:** concept, timed storyboard, technical brief, executable timeline, integration notes.
+**Deliverables:** concept, timed storyboard, technical brief, executable timeline, Film2 integration notes, source-derived reference room profile, and a compressed technical vertical slice.
 
 **Exit criteria:**
 - the film has a distinct identity from Film II;

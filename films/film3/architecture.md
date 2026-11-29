@@ -35,7 +35,8 @@ Keep the first implementation small and testable. Extract shared code only when 
     │   └── manifest.json
     ├── tests/
     │   ├── test_timeline.py
-    │   └── test_room_profile.py
+    │   ├── test_room_profile.py
+│   └── test_spatial.py
     └── output/
 
 This is a target layout, not a demand to create every directory immediately. Add modules when the first test requires them.
@@ -103,7 +104,11 @@ Do not make GitHub Actions render the full film. A single low-resolution frame o
 
 ## First vertical slice
 
-Before making all scenes, implement a 10–15 second slice that contains:
+A compressed 15-second technical slice is implemented under `sound/` and `visual/`. It uses the reference room geometry, has a separate 8-channel PCM24 WAV generator, and a silent Pillow-based visual look-development render. Its timing is deliberately compressed and is not a proposed final edit.
+
+The next iteration of this slice should be reviewed on the real screen and through the actual playback route. Passing software tests is not perceptual approval.
+
+The slice is intended to prove these elements before making all scenes:
 
 - one localised impulse;
 - at least one distinct reflection;
