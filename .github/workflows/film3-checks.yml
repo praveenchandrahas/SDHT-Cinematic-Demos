@@ -47,7 +47,7 @@ jobs:
       - name: Upload preview artefacts
         uses: actions/upload-artifact@v4
         with:
-          name: film3-first-slice-premium-\${{ github.sha }}
+          name: film3-first-slice-premium
           path: |
             films/film3/output/first_slice_5.1.2.wav
             films/film3/output/first_slice_5.1.2.wav.json
