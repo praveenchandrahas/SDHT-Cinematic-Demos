@@ -17,7 +17,8 @@ Keep the first implementation small and testable. Extract shared code only when 
     ├── production-plan.md
     ├── timeline.py
     ├── rig/
-    │   └── room-profile.json
+    │   ├── reference-room-profile.json
+    │   └── approved-room-profile.json    # only after live identification and verification
     ├── blender/
     │   ├── common.py
     │   ├── render.py
@@ -33,7 +34,8 @@ Keep the first implementation small and testable. Extract shared code only when 
     ├── assets/
     │   └── manifest.json
     ├── tests/
-    │   └── test_timeline.py
+    │   ├── test_timeline.py
+    │   └── test_room_profile.py
     └── output/
 
 This is a target layout, not a demand to create every directory immediately. Add modules when the first test requires them.
@@ -74,9 +76,11 @@ The final audio master must not bake in room correction that CamillaDSP already 
 
 ## Room profile
 
-A machine-readable room profile should contain speaker names, measured direction vectors, file order, panning order, measurement provenance, and a date/version. The first profile must be reconciled against the current Roomtone/Spatial-Lab measurements before sound paths are authored.
+`rig/reference-room-profile.json` records the current source-derived 5.1.2 geometry, the distinct spatial-bus/file/interface orders, and the expected mapping. Its status is deliberately **reference only, not live-mix approved**.
 
-Film II's timeline contains a seven-speaker geometry that was described as the measured layout used by Spatial-Lab and Film I. Treat those coordinates as a known prior snapshot—not proof that today's calibration profile is identical. Do not create a second competing source of truth.
+The Spatial-Lab direction vectors are a useful basis for spatial design. The rough distances and parts of the room geometry are not reliable enough for physical propagation calculations. Roomtone's plan-view azimuth/elevation values are not a substitute for the 3D VBAP vectors.
+
+Before the first approved mix, run channel identification through the actual playback path and create a dated `approved-room-profile.json` from the verified result. The expected map in the reference file must not be mistaken for a live test result.
 
 ## Reproducibility
 
@@ -93,7 +97,7 @@ Avoid nondeterministic procedural seeds unless the seed is recorded. Never overw
 
 ## Validation and CI
 
-Automated tests should first cover pure logic: timeline continuity, frame/sample conversion, channel order, event bounds, and deterministic manifests. CI can run these tests and lightweight syntax checks.
+Automated tests should first cover pure logic: timeline continuity, frame/sample conversion, channel order, room-profile mappings, event bounds, and deterministic manifests. CI can run these tests and lightweight syntax checks.
 
 Do not make GitHub Actions render the full film. A single low-resolution frame or a short representative clip may be used as a smoke test after the local build is stable, but a green CI run is not visual, acoustic, or perceptual approval.
 

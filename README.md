@@ -6,9 +6,10 @@ This repository is the home for the films and short demonstrations. It is not a 
 
 ## Current state
 
-- Film III — The World That Listens: creative brief, first storyboard, technical design, and a testable master timeline.
-- Film I and Film II: source pointers only; neither has been migrated in this initial commit.
-- No Film III scene assets, audio mix, rendered frames, or final masters exist yet.
+- Film III — The World That Listens: creative brief, timed storyboard, technical design, an executable master timeline, and a source-derived reference room profile.
+- Film I and Film II: source pointers only; neither has been migrated.
+- No Film III scene assets, audio mix, rendered frames, animatic, or final masters exist yet.
+- The reference room profile is not approved for production mixing until live channel identification is repeated through the intended playback path.
 
 ## Films
 
@@ -41,10 +42,10 @@ From the Film III directory:
     cd films/film3
     python3 -m unittest discover -s tests -v
 
-The current planning timeline is 150 seconds at 24 fps and 48 kHz: 3,600 video frames and 7,200,000 audio samples. These values can change, but the timeline and tests must change together.
+The current planning timeline is 150 seconds at 24 fps and 48 kHz: 3,600 video frames and 7,200,000 audio samples. The tests check sequence continuity, clock conversion, channel orders, and the reference room-profile mapping.
 
 ## Asset and output policy
 
 Do not commit rendered frames, temporary audio, encoded films, downloaded stock footage, caches, or other large generated outputs. Keep source code, small authored assets, metadata, licences, and reproducibility manifests. External assets need explicit licence and provenance records before entering a production build.
 
-See the Film III production plan and architecture.
+See the Film III production plan, architecture, and [room-profile review](docs/room-profile-review.md).

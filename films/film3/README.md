@@ -13,7 +13,8 @@ The title is a poetic frame, not a claim that the world has literal awareness. S
 - Architecture — proposed implementation and pipeline.
 - Production plan — gates, tests, and sequence of work.
 - timeline.py — executable timing source of truth.
-- tests — dependency-free timeline tests.
+- rig/reference-room-profile.json — source-derived, explicitly unapproved geometry and channel map.
+- tests — dependency-free timeline and profile tests.
 
 ## Status
 
@@ -22,6 +23,7 @@ The title is a poetic frame, not a claim that the world has literal awareness. S
 ## Working constraints
 
 - Reference output layout: 5.1.2, eight-channel file order, 48 kHz audio.
-- The actual speaker directions must be loaded from or checked against the current measured room profile before authoring spatial trajectories. Film II's coordinates are a starting reference, not an unquestioned calibration authority.
-- The two height channels are front-height channels. Do not write for a rear-height pair or claim 360-degree discrete coverage.
+- The source-derived speaker direction vectors are available for proxy work. They are not a substitute for live channel-identification through the actual playback route.
+- The two height channels are front-height channels, physically connected through interface ports labelled RL/RR. Do not write for a rear-height pair or claim 360-degree discrete coverage.
+- Several speaker distances and room dimensions remain provisional. Do not derive physically precise propagation from them.
 - Make and test both the SDR projector path and any HDR10 path end to end. An HDR10 file by itself does not establish that the projector displays HDR as mastered.
