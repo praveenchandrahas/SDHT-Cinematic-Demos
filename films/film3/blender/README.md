@@ -15,7 +15,7 @@ From `films/film3/`:
       --out-dir output/blender_frames \
       --width 1280 --height 720 --fps 24 --samples 24
 
-The hosted CI preview uses 8 Cycles samples with OpenImageDenoise to fit the available CPU budget. For a local quality render, use 24–32 samples (or higher) on a suitable workstation. This writes an editable `film3_first_slice.blend`, a PNG sequence, and a JSON render manifest. Encode the PNG sequence with:
+The hosted CI preview uses 8 Cycles samples with OpenImageDenoise to fit the available CPU budget. For a local quality render, use 24–32 samples (or higher) on a suitable workstation. The hosted preview uses a bounded atmosphere and biased Cycles volume ray marching (2.5× step rate, 256 maximum steps) to keep the 360-frame render practical. This is a preview optimization, not the final volume-quality setting. This writes an editable `film3_first_slice.blend`, a PNG sequence, and a JSON render manifest. Encode the PNG sequence with:
 
     ffmpeg -framerate 24 -start_number 1 \
       -i output/blender_frames/frame_%04d.png \
@@ -29,7 +29,7 @@ The hosted CI preview uses 8 Cycles samples with OpenImageDenoise to fit the ava
 - Geometry Nodes use Scene Time to create an expanding radial surface wave and a second pressure front moving from left to right.
 - A mesh of suspended mineral grains travels with the second front.
 - Scattered basalt outcrops provide foreground scale.
-- Broad warm key, cool fill and distant rim lights shape the surface; a Principled Volume in the world provides atmospheric depth.
+- Broad warm key, cool fill and distant rim lights shape the surface; a bounded Principled Volume surrounds the basin to create atmospheric depth without integrating haze to the camera far clip.
 - A low wide camera moves slightly forward, then contracts towards the originating point.
 
 ## Scope and limitations

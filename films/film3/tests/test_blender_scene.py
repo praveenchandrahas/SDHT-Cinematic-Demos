@@ -24,6 +24,9 @@ class BlenderSceneSourceTests(unittest.TestCase):
             "GeometryNodeInputSceneTime",
             "create_dust_front",
             "create_rock_outcrops",
+            "create_atmosphere_volume",
+            "volume_step_rate",
+            "volume_max_steps",
         ):
             self.assertIn(token, self.source)
 

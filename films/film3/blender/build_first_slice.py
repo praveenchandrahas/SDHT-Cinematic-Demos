@@ -433,12 +433,7 @@ def setup_world_and_lights(scene):
     background = nodes.new("ShaderNodeBackground")
     background.inputs["Color"].default_value = (0.003, 0.006, 0.012, 1.0)
     background.inputs["Strength"].default_value = 0.24
-    volume = nodes.new("ShaderNodeVolumePrincipled")
-    volume.inputs["Color"].default_value = (0.44, 0.52, 0.60, 1.0)
-    volume.inputs["Density"].default_value = 0.0017
-    volume.inputs["Anisotropy"].default_value = 0.42
     links.new(background.outputs["Background"], output.inputs["Surface"])
-    links.new(volume.outputs["Volume"], output.inputs["Volume"])
 
     key = add_area("Key | warm grazing source", (-28,-2,29), (0,45,0), 4800, (1.0,0.77,0.53), 22)
     fill = add_area("Fill | cool sky return", (31,25,24), (0,58,0), 2300, (0.47,0.61,0.78), 32)
@@ -465,14 +460,51 @@ def setup_world_and_lights(scene):
         background.inputs["Strength"].keyframe_insert(data_path="default_value", frame=frame)
 
 
+
+
+def create_atmosphere_volume():
+    """Bound the haze to the basin so Cycles does not integrate it to the far clip."""
+    volume_material = bpy.data.materials.new("Basin atmosphere | bounded mineral haze")
+    volume_material.use_nodes = True
+    nodes = volume_material.node_tree.nodes
+    links = volume_material.node_tree.links
+    nodes.clear()
+    output = nodes.new("ShaderNodeOutputMaterial")
+    volume = nodes.new("ShaderNodeVolumePrincipled")
+    volume.inputs["Color"].default_value = (0.44, 0.52, 0.60, 1.0)
+    volume.inputs["Density"].default_value = 0.0012
+    volume.inputs["Anisotropy"].default_value = 0.42
+    links.new(volume.outputs["Volume"], output.inputs["Volume"])
+
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 68.0, 19.0))
+    fog = bpy.context.object
+    fog.name = "04 | Bounded atmospheric volume"
+    fog.dimensions = (212.0, 210.0, 46.0)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    fog.data.materials.append(volume_material)
+    fog.display_type = "WIRE"
+    fog.hide_render = False
+    return fog
+
+
 def configure_scene(scene, args):
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
     scene.cycles.samples = args.samples
     scene.cycles.use_denoising = True
     scene.cycles.seed = SEED
-    scene.cycles.volume_bounces = 2
-    scene.cycles.max_bounces = 6
+    scene.cycles.volume_bounces = 1
+    scene.cycles.max_bounces = 4
+    scene.cycles.diffuse_bounces = 2
+    scene.cycles.glossy_bounces = 2
+    # Biased ray marching is a deliberate preview compromise: it reduces the
+    # cost of dense volume integration while keeping visible atmospheric depth.
+    if hasattr(scene.cycles, "volume_biased"):
+        scene.cycles.volume_biased = True
+    if hasattr(scene.cycles, "volume_step_rate"):
+        scene.cycles.volume_step_rate = 2.5
+    if hasattr(scene.cycles, "volume_max_steps"):
+        scene.cycles.volume_max_steps = 256
     if hasattr(scene.cycles, "denoiser"):
         scene.cycles.denoiser = "OPENIMAGEDENOISE"
     scene.render.use_persistent_data = True
@@ -513,6 +545,7 @@ def build_scene(args):
     create_dust_front(dust)
     add_origin_point()
     setup_world_and_lights(scene)
+    create_atmosphere_volume()
     camera = create_camera(scene)
     scene.frame_set(1)
     scene.camera = camera
@@ -556,11 +589,12 @@ def main():
         "scene_file": blend_path.name,
         "terrain": "361 x 381 quad mesh; basin folds and distant escarpment",
         "materials": "Principled BSDF, multiscale noise, roughness variation, dual bump",
-        "atmosphere": "Principled Volume, layered area lighting, AgX",
+        "atmosphere": "Bounded Principled Volume around the basin; Cycles biased volume ray marching for preview speed",
         "motion": "Geometry Nodes radial wave and travelling pressure front; animated dust cloud",
         "limitations": [
             "15-second look-development section, not the complete 150-second edit",
             "SDR preview, not a scene-linear or HDR master",
+            "volume ray marching uses a faster biased preview mode; final mastering should compare against an unbiased/high-detail volume pass",
             "reference room profile remains unapproved for live playback"
         ]
     }
