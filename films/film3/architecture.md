@@ -6,40 +6,26 @@ Film III follows Film II's strongest engineering idea: one timeline controls eve
 
 Keep the first implementation small and testable. Extract shared code only when its interface is clear and a second film genuinely needs it.
 
-## Proposed layout
+## Current vertical-slice layout
 
     films/film3/
-    ├── README.md
-    ├── concept.md
-    ├── storyboard.md
-    ├── production-design.md
-    ├── architecture.md
-    ├── production-plan.md
     ├── timeline.py
     ├── rig/
-    │   ├── reference-room-profile.json
-    │   └── approved-room-profile.json    # only after live identification and verification
-    ├── blender/
-    │   ├── common.py
-    │   ├── render.py
-    │   └── scenes/
+    │   └── reference-room-profile.json
     ├── sound/
-    │   ├── dsp.py
-    │   ├── mix.py
-    │   └── assets/
-    ├── tools/
-    │   ├── assemble.py
-    │   ├── hdr.py
-    │   └── validate.py
-    ├── assets/
-    │   └── manifest.json
+    │   ├── spatial.py
+    │   └── first_slice.py
+    ├── visual/
+    │   ├── cinematic_render.py
+    │   └── first_slice.py
     ├── tests/
     │   ├── test_timeline.py
     │   ├── test_room_profile.py
-│   └── test_spatial.py
-    └── output/
+    │   ├── test_spatial.py
+    │   └── test_cinematic_render.py
+    └── output/                 # generated; ignored by Git
 
-This is a target layout, not a demand to create every directory immediately. Add modules when the first test requires them.
+The ray-cast renderer is a look-development implementation. It is intentionally isolated from the future Blender scene and mastering layers so the visual idea can be tested quickly. Do not turn it into a general render framework unless another film needs the same interface.
 
 ## Source of truth and clocks
 
@@ -49,20 +35,22 @@ This is a target layout, not a demand to create every directory immediately. Add
 - Video programme length: 3,600 frames, representing the half-open interval [0, 150) seconds.
 - Audio programme length: 7,200,000 samples at 48 kHz.
 
-The current timeline module defines movement boundaries and semantic anchor markers. Once production begins, audio events and visual events should refer to these markers or explicit timeline times rather than keeping separate, manually maintained copies of the same timing.
-
-Use integer frame/sample indices at render boundaries. Convert from seconds once, with a documented rounding rule. A time of exactly 150 seconds is the end boundary, not a valid programme frame or audio sample.
+The 15-second vertical slice is a compressed proof with 360 frames and 720,000 audio samples per channel. It does not redefine the full-film timeline.
 
 ## Visual pipeline
 
-1. A scene module builds deterministic geometry, materials, lights, camera, and animation.
-2. The renderer takes an explicit frame range, resolution, engine, sample count, and output directory.
-3. Frames are written to scene-linear EXR with a documented units scale.
-4. Assembly maps film time to scene frames and resolves overlaps/transitions.
-5. Mastering creates the required SDR and, if the actual playback path supports it, HDR10 outputs.
-6. A report records missing frames, out-of-range luminance, flash checks, encode metadata, and source revision.
+The current 15-second visual proof is generated in `visual/cinematic_render.py`:
 
-Begin with proxy frames and a short representative section. Render strategy must be informed by actual render timings on the available machine; do not design around an assumed discrete GPU.
+1. Build a deterministic multiscale height field representing a single mineral basin.
+2. Ray-cast the camera against the surface and refine the first surface intersection.
+3. Derive normals, curvature, roughness and mineral variation at each visible point.
+4. Shade the surface with directional light, short shadow rays, ambient occlusion, restrained mineral highlights and atmospheric perspective.
+5. Reveal the terrain from a radial disturbance around the opening point.
+6. Move a pressure front through the same terrain coordinates, adding a restrained crest, lee-side shadow and airborne grit.
+7. Contract the final image towards the originating point.
+8. Encode H.264 with FFmpeg and emit a JSON render manifest.
+
+The renderer is deterministic in its terrain and particle seeds. Its current output is display-referred SDR video, not a scene-linear EXR intermediate. The next production renderer may move to Blender, but only after the material/terrain transformation and crossing shot are accepted.
 
 ## Audio pipeline
 
@@ -98,23 +86,10 @@ Avoid nondeterministic procedural seeds unless the seed is recorded. Never overw
 
 ## Validation and CI
 
-Automated tests should first cover pure logic: timeline continuity, frame/sample conversion, channel order, room-profile mappings, event bounds, and deterministic manifests. CI can run these tests and lightweight syntax checks.
+Automated tests cover pure logic: timeline continuity, frame/sample conversion, channel order, room-profile mappings, VBAP behaviour, and representative ray-cast renderer phases. CI also builds the separate multichannel audio proof and the 15-second visual encode.
 
-Do not make GitHub Actions render the full film. A single low-resolution frame or a short representative clip may be used as a smoke test after the local build is stable, but a green CI run is not visual, acoustic, or perceptual approval.
+A green CI run is not visual, acoustic, or perceptual approval. Actual channel identification, listening at the calibrated seat, and projector review remain mandatory.
 
 ## First vertical slice
 
-A compressed 15-second technical slice is implemented under `sound/` and `visual/`. It uses the reference room geometry, has a separate 8-channel PCM24 WAV generator, and a silent Pillow-based visual look-development render. Its timing is deliberately compressed and is not a proposed final edit.
-
-The next iteration of this slice should be reviewed on the real screen and through the actual playback route. Passing software tests is not perceptual approval.
-
-The slice is intended to prove these elements before making all scenes:
-
-- one localised impulse;
-- at least one distinct reflection;
-- one transition from abstract pattern to physical material;
-- one movement using the actual height pair;
-- one controlled low-frequency event;
-- one complete encode and playback test.
-
-This slice is the architecture proof. If it is not convincing in the room, revise the mix, the visual idea, or both before scaling up.
+The 15-second slice is now implemented with a terrain-space visual disturbance, an explicit 8-channel audio mix, and automated tests. Its highest remaining risk is perceptual: the travelling signal must read as propagation through one material world, not as a graphic overlay. The next review should compare the render on the real screen and audition the separate WAV only after the playback mapping has been checked.

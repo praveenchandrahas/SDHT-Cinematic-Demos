@@ -6,12 +6,12 @@ This repository is the home for the films and short demonstrations. It is not a 
 
 ## Current state
 
-- Film III — The World That Listens: creative brief, timed storyboard, technical design, an executable master timeline, and a source-derived reference room profile.
-- Film I and Film II: source pointers only; neither has been migrated.
-- A 15-second technical vertical slice has procedural audio and visual generators, with locally reviewed preview artefacts.
-- The preview's visual treatment is not approved; the transformation still needs a stronger material/height-field treatment.
-- The reference room profile and channel map remain unapproved for production playback. GitHub Actions run #4 now passes all 20 tests and builds/uploads the audio and visual proof artefacts.
-- The reference room profile is not approved for production mixing until live channel identification is repeated through the intended playback path.
+- Film III — The World That Listens: creative brief, timed storyboard, technical design, executable timeline, source-derived reference room profile, and a 15-second audiovisual proof.
+- The visual proof has been upgraded from a 2D contour treatment to a ray-cast 3D procedural mineral landscape at 1280×720, 24 fps.
+- The short sequence now tests a terrain-derived opening disturbance, the reveal of one continuous landscape, a travelling pressure front across that terrain, and contraction to the origin.
+- The matching 8-channel PCM24 audio remains a separate file so its layout is not hidden behind unverified playback metadata.
+- Film I and Film II remain source pointers; neither has been migrated.
+- The room profile and channel mapping remain reference-only until live channel identification is repeated through the actual playback chain.
 
 ## Films
 
@@ -19,7 +19,7 @@ This repository is the home for the films and short demonstrations. It is not a 
 |---|---|---|
 | I | Intro film | [Original intro source](https://github.com/praveenchandrahas/Software-Defined-Home-Theatre/tree/main/intro); migration pending |
 | II | Wavefront: One Drop | [Original Film II source](https://github.com/praveenchandrahas/Software-Defined-Home-Theatre/tree/main/film2); migration pending |
-| III | The World That Listens | Pre-production is being developed here |
+| III | The World That Listens | 15-second visual/audio proof; full film remains in pre-production |
 
 ## Design principles
 
@@ -32,19 +32,22 @@ This repository is the home for the films and short demonstrations. It is not a 
 
 ## Repository map
 
-- films/film1 and films/film2 — migration notes and source pointers.
-- films/film3 — Film III production.
-- docs — cross-film engineering notes.
-- shared — reserved for proven common components; do not create abstractions speculatively.
+- `films/film1/` and `films/film2/` — migration notes and source pointers.
+- `films/film3/` — Film III production.
+- `docs/` — cross-film engineering notes and reviews.
+- `shared/` — reserved for proven common components; do not create abstractions speculatively.
 
-## Film III: first executable check
+## Film III: first executable checks
 
 From the Film III directory:
 
     cd films/film3
+    python3 -m pip install -r requirements.txt
     python3 -m unittest discover -s tests -v
+    python3 -m sound.first_slice --out output/first_slice_5.1.2.wav
+    python3 -m visual.cinematic_render --out output/first_slice_premium.mp4
 
-The current planning timeline is 150 seconds at 24 fps and 48 kHz: 3,600 video frames and 7,200,000 audio samples. The tests check sequence continuity, clock conversion, channel orders, the reference room-profile map, and 3D panner behaviour.
+The current planning timeline is 150 seconds at 24 fps and 48 kHz: 3,600 video frames and 7,200,000 audio samples. The rendered vertical slice is deliberately 15 seconds; it is not a claim that the full film has been produced.
 
 ## Asset and output policy
 

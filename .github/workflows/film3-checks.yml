@@ -12,7 +12,7 @@ permissions:
 jobs:
   tests-and-preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: films/film3
@@ -41,16 +41,17 @@ jobs:
       - name: Build 8-channel audio proof
         run: python -m sound.first_slice --out output/first_slice_5.1.2.wav
 
-      - name: Build silent visual proof
-        run: python -m visual.first_slice --out output/first_slice_visual.mp4
+      - name: Build ray-cast visual proof
+        run: python -m visual.cinematic_render --out output/first_slice_premium.mp4
 
       - name: Upload preview artefacts
         uses: actions/upload-artifact@v4
         with:
-          name: film3-first-slice-${{ github.sha }}
+          name: film3-first-slice-premium-\${{ github.sha }}
           path: |
             films/film3/output/first_slice_5.1.2.wav
             films/film3/output/first_slice_5.1.2.wav.json
-            films/film3/output/first_slice_visual.mp4
+            films/film3/output/first_slice_premium.mp4
+            films/film3/output/first_slice_premium.mp4.json
           if-no-files-found: error
           retention-days: 7
