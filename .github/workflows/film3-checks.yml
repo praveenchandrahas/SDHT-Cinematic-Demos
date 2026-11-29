@@ -1,0 +1,51 @@
+name: Film III checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests-and-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: films/film3
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: films/film3/requirements.txt
+
+      - name: Install preview dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Build 8-channel audio proof
+        run: python -m sound.first_slice --out output/first_slice_5.1.2.wav
+
+      - name: Build silent visual proof
+        run: python -m visual.first_slice --out output/first_slice_visual.mp4
+
+      - name: Upload preview artefacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: film3-first-slice-${{ github.sha }}
+          path: |
+            films/film3/output/first_slice_5.1.2.wav
+            films/film3/output/first_slice_5.1.2.wav.json
+            films/film3/output/first_slice_visual.mp4
+          if-no-files-found: error
+          retention-days: 7
