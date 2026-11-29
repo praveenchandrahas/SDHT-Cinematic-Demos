@@ -29,7 +29,9 @@ class FirstSliceTests(unittest.TestCase):
 
     def test_video_frames_render_at_expected_size(self):
         self.assertEqual(FRAME_COUNT, 360)
-        for frame in (0, 120, 240, 348):
+        # Include the exact start of the travelling front, when its particle
+        # field lies completely outside the frame, as well as its late edge.
+        for frame in (0, 120, 168, 170, 240, 331, 348):
             image = render_frame(frame)
             self.assertEqual(image.size, (WIDTH, HEIGHT))
             self.assertEqual(image.mode, "RGB")

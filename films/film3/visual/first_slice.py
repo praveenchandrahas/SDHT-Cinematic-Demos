@@ -192,10 +192,15 @@ def render_frame(frame):
         draw = ImageDraw.Draw(base)
         # Small grains respond after the passing front, with a fixed deterministic pattern.
         rng = np.random.default_rng(1907)
-        for _ in range(50):
-            px = int(rng.uniform(max(0, wave_x - 150), min(WIDTH, wave_x + 80)))
-            py = int(rng.uniform(355, HEIGHT))
-            draw.ellipse((px, py, px + 1, py + 1), fill=(154, 135, 101, 65))
+        particle_left = max(0, wave_x - 150)
+        particle_right = min(WIDTH, wave_x + 80)
+        # The front begins off-screen. Do not sample an empty/reversed interval
+        # until the affected region intersects the image.
+        if particle_right > particle_left:
+            for _ in range(50):
+                px = int(rng.uniform(particle_left, particle_right))
+                py = int(rng.uniform(355, HEIGHT))
+                draw.ellipse((px, py, px + 1, py + 1), fill=(154, 135, 101, 65))
 
     if t > 13.7:
         # The landscape contracts towards the same central point; this is a test motif,
