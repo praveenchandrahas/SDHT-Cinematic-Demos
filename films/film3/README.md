@@ -15,13 +15,14 @@ The title is a poetic frame, not a claim that the world has literal awareness. S
 - timeline.py — executable timing source of truth.
 - rig/reference-room-profile.json — source-derived, explicitly unapproved geometry and channel map.
 - first-slice/README.md — vertical-slice scope and build instructions.
+- Review: [../../docs/first-slice-review.md](../../docs/first-slice-review.md) — output verification, measured peaks, visual critique, and next iteration.
 - sound/ — reference-profile-driven 3D VBAP and 15-second 8-channel PCM prototype.
 - visual/ — procedural visual look-development preview.
 - tests — dependency-free timeline, room-profile, and panner tests.
 
 ## Status
 
-**Pre-production.** The 150-second timeline is a working draft. There is no full animatic, final score, approved asset list, final Blender scene set, or final render pipeline for Film III yet. A compressed 15-second technical slice is implemented separately to test the motif and spatial motion. The first meaningful production milestone is a low-resolution audiovisual proof, not a full-resolution render.
+**Pre-production.** The 150-second timeline is a working draft. A compressed 15-second technical slice has local audio/video preview outputs, but its visual result is not approved and it is not a final edit. There is no full animatic, final score, approved asset list, final Blender scene set, or final render pipeline for Film III yet. See the first-slice review before extending the look. The first meaningful production milestone is a low-resolution audiovisual proof, not a full-resolution render.
 
 ## Working constraints
 

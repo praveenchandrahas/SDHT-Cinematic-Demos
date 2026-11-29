@@ -8,8 +8,9 @@ This repository is the home for the films and short demonstrations. It is not a 
 
 - Film III — The World That Listens: creative brief, timed storyboard, technical design, an executable master timeline, and a source-derived reference room profile.
 - Film I and Film II: source pointers only; neither has been migrated.
-- A 15-second technical vertical slice now has procedural audio and visual generators; its rendered output is being validated.
-- No full Film III animatic, final score, full-resolution scenes, or masters exist yet.
+- A 15-second technical vertical slice has procedural audio and visual generators, with locally reviewed preview artefacts.
+- The preview's visual treatment is not approved; the transformation still needs a stronger material/height-field treatment.
+- The reference room profile and channel map remain unapproved for production playback; GitHub Actions has been configured but no run has yet been reported.
 - The reference room profile is not approved for production mixing until live channel identification is repeated through the intended playback path.
 
 ## Films
@@ -49,4 +50,4 @@ The current planning timeline is 150 seconds at 24 fps and 48 kHz: 3,600 video f
 
 Do not commit rendered frames, temporary audio, encoded films, downloaded stock footage, caches, or other large generated outputs. Keep source code, small authored assets, metadata, licences, and reproducibility manifests. External assets need explicit licence and provenance records before entering a production build.
 
-See the Film III production plan, architecture, and [room-profile review](docs/room-profile-review.md).
+See the Film III production plan, architecture, [room-profile review](docs/room-profile-review.md), and [first-slice review](docs/first-slice-review.md).
