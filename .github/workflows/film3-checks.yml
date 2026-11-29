@@ -54,7 +54,7 @@ jobs:
           blender --background --factory-startup \
             --python blender/build_first_slice.py -- \
             --out-dir output/blender_frames \
-            --width 1280 --height 720 --fps 24 --samples 16
+            --width 1280 --height 720 --fps 24 --samples 8
 
       - name: Encode Blender render
         run: |

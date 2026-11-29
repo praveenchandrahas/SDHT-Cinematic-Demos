@@ -15,7 +15,7 @@ From `films/film3/`:
       --out-dir output/blender_frames \
       --width 1280 --height 720 --fps 24 --samples 24
 
-This writes an editable `film3_first_slice.blend`, a PNG sequence, and a JSON render manifest. Encode the PNG sequence with:
+The hosted CI preview uses 8 Cycles samples with OpenImageDenoise to fit the available CPU budget. For a local quality render, use 24–32 samples (or higher) on a suitable workstation. This writes an editable `film3_first_slice.blend`, a PNG sequence, and a JSON render manifest. Encode the PNG sequence with:
 
     ffmpeg -framerate 24 -start_number 1 \
       -i output/blender_frames/frame_%04d.png \
