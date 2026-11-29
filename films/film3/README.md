@@ -22,7 +22,7 @@ The title is a poetic frame, not a claim that the world has literal awareness. S
 
 ## Status
 
-**Pre-production.** The 150-second timeline is a working draft. A compressed 15-second technical slice has local audio/video preview outputs, but its visual result is not approved and it is not a final edit. There is no full animatic, final score, approved asset list, final Blender scene set, or final render pipeline for Film III yet. See the first-slice review before extending the look. The first meaningful production milestone is a low-resolution audiovisual proof, not a full-resolution render.
+**Pre-production.** The 150-second timeline is a working draft. A compressed 15-second technical slice now builds from a clean checkout in CI, with passing tests and downloadable audio/video outputs. Its visual result is not approved and it is not a final edit. There is no full animatic, final score, approved asset list, final Blender scene set, or full-film render pipeline for Film III yet. See the first-slice review before extending the look. The first meaningful production milestone is a low-resolution audiovisual proof, not a full-resolution render.
 
 ## Working constraints
 

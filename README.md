@@ -10,7 +10,7 @@ This repository is the home for the films and short demonstrations. It is not a 
 - Film I and Film II: source pointers only; neither has been migrated.
 - A 15-second technical vertical slice has procedural audio and visual generators, with locally reviewed preview artefacts.
 - The preview's visual treatment is not approved; the transformation still needs a stronger material/height-field treatment.
-- The reference room profile and channel map remain unapproved for production playback; GitHub Actions has been configured but no run has yet been reported.
+- The reference room profile and channel map remain unapproved for production playback. GitHub Actions run #4 now passes all 20 tests and builds/uploads the audio and visual proof artefacts.
 - The reference room profile is not approved for production mixing until live channel identification is repeated through the intended playback path.
 
 ## Films

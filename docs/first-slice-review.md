@@ -22,7 +22,7 @@ Local review files (not repository assets):
 - `film3_first_slice_audio_manifest.json`
 - `film3_first_slice_contact_sheet.png`
 
-The local outputs were produced using a local implementation matching the current prototype sequence. They have not yet been reproduced from a clean checkout by the GitHub Actions workflow, so they should not be treated as byte-for-byte verification of the committed CLI output.
+The first local review files were produced using a local implementation matching the prototype sequence. Since then, GitHub Actions run [#4](https://github.com/praveenchandrahas/SDHT-Cinematic-Demos/actions/runs/46281423169) rebuilt the committed generators from a clean checkout and completed successfully. Its downloadable artifact contains the source-generated WAV, manifest, and MP4. This establishes a reproducible source-to-preview build; it does not establish perceptual quality or live-room correctness.
 
 ## Audio measurements
 
@@ -91,8 +91,8 @@ A Blender proof is justified once this transformation works in a low-cost proced
 - [x] Per-channel digital peak levels inspected.
 - [x] Reference profile and expected channel order documented.
 - [x] Numerical panning-method check completed independently.
-- [ ] Repository's full unittest suite confirmed passing from a clean checkout.
-- [ ] GitHub Actions run observed. The workflow file is committed, but the repository currently reports no Actions runs for it.
+- [x] Repository's full unittest suite passed from a clean checkout: 20 tests.
+- [x] GitHub Actions run #4 completed successfully, including audio generation, full visual render/encode, and artifact upload.
 - [ ] Actual channel identification through the live playback path.
 - [ ] Listening test at the calibrated seat.
 - [ ] Visual review on the actual projector.
@@ -105,3 +105,12 @@ A Blender proof is justified once this transformation works in a low-cost proced
 **Film concept: retain provisionally; the decisive travelling-signal shot has not yet been proven.**
 
 The next milestone should be a better material/height-field transformation and a short listening review of the signal crossing, not a full-film render.
+
+
+## CI run record
+
+- Successful run: [Film III checks — run #4](https://github.com/praveenchandrahas/SDHT-Cinematic-Demos/actions/runs/46281423169)
+- Tested commit: `bbcf2580b07f6dd0c83e05cacad08e67b0b5dae7`
+- Result: 20/20 unit tests passed; the 15-second eight-channel PCM24 WAV and 15-second silent H.264 MP4 were generated; artifact upload succeeded.
+- Artifact: `film3-first-slice-bbcf2580b07f6dd0c83e05cacad08e67b0b5dae7` (retention through 2026-12-06).
+- Earlier failures were useful: run #1 revealed missing FFmpeg in the runner; run #3 exposed the off-screen particle sampling edge case. Both have been corrected in the successful source revision.
