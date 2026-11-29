@@ -174,7 +174,7 @@ def create_dust_material():
 
 
 def create_terrain(material):
-    nx, ny = 361, 381
+    nx, ny = 281, 281
     xmin, xmax = -105.0, 105.0
     ymin, ymax = -34.0, 176.0
     vertices, faces = [], []
@@ -190,7 +190,7 @@ def create_terrain(material):
             d, c = next_row + i, next_row + i + 1
             faces.append((a, b, c, d))
 
-    mesh = bpy.data.meshes.new("Basin terrain | 361 x 381 quad field")
+    mesh = bpy.data.meshes.new("Basin terrain | 281 x 281 quad field")
     mesh.from_pydata(vertices, [], faces)
     mesh.materials.append(material)
     mesh.update()
@@ -587,7 +587,7 @@ def main():
         "rendered_frame_count": end-start+1,
         "samples": args.samples,
         "scene_file": blend_path.name,
-        "terrain": "361 x 381 quad mesh; basin folds and distant escarpment",
+        "terrain": "281 x 281 quad mesh; basin folds and distant escarpment",
         "materials": "Principled BSDF, multiscale noise, roughness variation, dual bump",
         "atmosphere": "Bounded Principled Volume around the basin; Cycles biased volume ray marching for preview speed",
         "motion": "Geometry Nodes radial wave and travelling pressure front; animated dust cloud",

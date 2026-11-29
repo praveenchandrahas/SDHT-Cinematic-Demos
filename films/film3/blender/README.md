@@ -24,7 +24,7 @@ The hosted CI preview uses 8 Cycles samples with OpenImageDenoise to fit the ava
 
 ## Scene construction
 
-- A 361 × 381 quad height field forms one continuous basin, layered rock ribs and a distant escarpment.
+- A 281 × 281 quad height field forms one continuous basin, layered rock ribs and a distant escarpment.
 - A procedural Principled BSDF material combines large-scale colour variation, roughness variation and two bump scales.
 - Geometry Nodes use Scene Time to create an expanding radial surface wave and a second pressure front moving from left to right.
 - A mesh of suspended mineral grains travels with the second front.
