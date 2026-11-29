@@ -10,29 +10,67 @@ permissions:
   contents: read
 
 jobs:
-  tests-and-preview:
+  preflight-and-audio:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: films/film3
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
           cache-dependency-path: films/film3/requirements.txt
-
-      - name: Install Python dependencies, FFmpeg and Blender runtime libraries
+      - name: Install Python dependencies and FFmpeg
         run: |
           python -m pip install -r requirements.txt
           sudo apt-get update
-          sudo apt-get install --yes ffmpeg libx11-6 libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 libxrandr2 libxcursor1 libxinerama1 libdbus-1-3 libfontconfig1 libgomp1 xz-utils
+          sudo apt-get install --yes ffmpeg
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Build 8-channel audio proof
+        run: python -m sound.first_slice --out output/first_slice_5.1.2.wav
+      - name: Upload separate multichannel audio master
+        uses: actions/upload-artifact@v4
+        with:
+          name: film3-audio
+          path: |
+            films/film3/output/first_slice_5.1.2.wav
+            films/film3/output/first_slice_5.1.2.wav.json
+          if-no-files-found: error
+          retention-days: 7
 
+  render-chunks:
+    needs: preflight-and-audio
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - chunk: 0
+            start: 1
+            end: 120
+          - chunk: 1
+            start: 121
+            end: 240
+          - chunk: 2
+            start: 241
+            end: 360
+    defaults:
+      run:
+        working-directory: films/film3
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Install Blender runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libx11-6 libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 libxrandr2 libxcursor1 libxinerama1 libdbus-1-3 libfontconfig1 libgomp1 xz-utils
       - name: Install Blender 5.2.5 LTS
         run: |
           curl --fail --location --retry 3 \
@@ -41,21 +79,72 @@ jobs:
           tar -xJf "$RUNNER_TEMP/blender-5.2.5-linux-x64.tar.xz" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/blender-5.2.5-linux-x64" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/blender-5.2.5-linux-x64/blender" --background --version
-
-      - name: Run unit tests
-        run: python -m unittest discover -s tests -v
-
-      - name: Build 8-channel audio proof
-        run: python -m sound.first_slice --out output/first_slice_5.1.2.wav
-
-      - name: Build editable Blender scene and render 360 frames
+      - name: Render frame range ${{ matrix.start }}–${{ matrix.end }}
         run: |
-          mkdir -p output/blender_frames
+          mkdir -p output/chunk_${{ matrix.chunk }}
           blender --background --factory-startup \
             --python blender/build_first_slice.py -- \
-            --out-dir output/blender_frames \
-            --width 1280 --height 720 --fps 24 --samples 8
+            --out-dir output/chunk_${{ matrix.chunk }} \
+            --width 1280 --height 720 --fps 24 --samples 8 \
+            --start-frame ${{ matrix.start }} --end-frame ${{ matrix.end }}
+      - name: Upload rendered frames
+        uses: actions/upload-artifact@v4
+        with:
+          name: film3-frames-${{ matrix.chunk }}
+          path: films/film3/output/chunk_${{ matrix.chunk }}/frame_*.png
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload editable Blender scene
+        if: matrix.chunk == 0
+        uses: actions/upload-artifact@v4
+        with:
+          name: film3-scene
+          path: films/film3/output/chunk_0/film3_first_slice.blend
+          if-no-files-found: error
+          retention-days: 7
 
+  assemble-preview:
+    needs: [preflight-and-audio, render-chunks]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: films/film3
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Python dependencies and FFmpeg
+        run: |
+          python -m pip install -r requirements.txt
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg
+      - name: Download audio master
+        uses: actions/download-artifact@v4
+        with:
+          name: film3-audio
+          path: films/film3/output
+      - name: Download frame chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: film3-frames-*
+          path: films/film3/output/chunks
+          merge-multiple: true
+      - name: Download editable Blender scene
+        uses: actions/download-artifact@v4
+        with:
+          name: film3-scene
+          path: films/film3/output/scene
+      - name: Verify and assemble all frames
+        run: |
+          python tools/assemble_frame_chunks.py \
+            --source output/chunks \
+            --out-dir output/blender_frames \
+            --scene output/scene/film3_first_slice.blend \
+            --frame-count 360 --fps 24 --samples 8
       - name: Encode Blender render
         run: |
           ffmpeg -hide_banner -loglevel error -y \
@@ -67,11 +156,9 @@ jobs:
             -metadata title="The World That Listens — Film III" \
             -metadata comment="Blender Cycles CPU look-development render; not final master" \
             output/film3_blender_cinematic_preview.mp4
-
       - name: Build contact sheet
         run: python tools/make_contact_sheet.py \
           --frames output/blender_frames --out output/film3_blender_contact.png
-
       - name: Upload Blender scene and audiovisual proof
         uses: actions/upload-artifact@v4
         with:
