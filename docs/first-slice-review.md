@@ -51,10 +51,16 @@ No CamillaDSP EQ, delay, trim, crossover, or bass-management processing is baked
 - [ ] Visual review on the actual projector.
 - [ ] Approval of the material transformation and crossing shot.
 
+## Iteration 3 — Blender-native Cycles scene (CI validation pending)
+
+The editable scene source now lives at `films/film3/blender/build_first_slice.py`. It replaces the ray-cast renderer as the preferred visual production path. Its scene contract includes a continuous quad terrain, a procedural Principled basalt material, Geometry Nodes time-driven deformation, travelling dust, foreground outcrops, volumetric world atmosphere, an animated lighting reveal, camera movement, Cycles CPU and OpenImageDenoise.
+
+The GitHub Actions workflow now downloads Blender 5.2.5 LTS, renders the complete 360-frame sequence, encodes an H.264 preview, and uploads the `.blend` and separate audio proof. This build has been committed but its first full render has not yet been validated. Do not treat the presence of the source script as proof that the Blender API, render, or visual result is correct.
+
 ## Decision
 
-**Visual direction: advance to real-screen review, but do not call it final.**  
+**Visual direction: Blender implementation is now the production candidate; approve only after the CI render is inspected.**  
 **Audio architecture: continue prototype work, not room approval.**  
 **Film concept: retain provisionally; the decisive travelling-signal shot still needs audience/perceptual testing.**
 
-The next stage should refine the terrain's material identity, test how the front reads at normal viewing distance, and audition the multichannel movement after the actual channel map is checked. Do not scale this straight into a full-film render yet.
+The next stage should inspect the actual Cycles output, refine the terrain's material identity, test how the front reads at normal viewing distance, and audition the multichannel movement after the actual channel map is checked. Do not scale this straight into a full-film render yet.

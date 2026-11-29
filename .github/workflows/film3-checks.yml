@@ -12,7 +12,7 @@ permissions:
 jobs:
   tests-and-preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     defaults:
       run:
         working-directory: films/film3
@@ -27,13 +27,20 @@ jobs:
           cache: pip
           cache-dependency-path: films/film3/requirements.txt
 
-      - name: Install preview dependencies
-        run: python -m pip install -r requirements.txt
-
-      - name: Install FFmpeg
+      - name: Install Python dependencies, FFmpeg and Blender runtime libraries
         run: |
+          python -m pip install -r requirements.txt
           sudo apt-get update
-          sudo apt-get install --yes ffmpeg
+          sudo apt-get install --yes ffmpeg libx11-6 libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 libxrandr2 libxcursor1 libxinerama1 libdbus-1-3 libfontconfig1 libgomp1 xz-utils
+
+      - name: Install Blender 5.2.5 LTS
+        run: |
+          curl --fail --location --retry 3 \
+            https://download.blender.org/release/Blender5.2/blender-5.2.5-linux-x64.tar.xz \
+            --output "$RUNNER_TEMP/blender-5.2.5-linux-x64.tar.xz"
+          tar -xJf "$RUNNER_TEMP/blender-5.2.5-linux-x64.tar.xz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/blender-5.2.5-linux-x64" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/blender-5.2.5-linux-x64/blender" --background --version
 
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
@@ -41,17 +48,40 @@ jobs:
       - name: Build 8-channel audio proof
         run: python -m sound.first_slice --out output/first_slice_5.1.2.wav
 
-      - name: Build ray-cast visual proof
-        run: python -m visual.cinematic_render --out output/first_slice_premium.mp4
+      - name: Build editable Blender scene and render 360 frames
+        run: |
+          mkdir -p output/blender_frames
+          blender --background --factory-startup \
+            --python blender/build_first_slice.py -- \
+            --out-dir output/blender_frames \
+            --width 1280 --height 720 --fps 24 --samples 16
 
-      - name: Upload preview artefacts
+      - name: Encode Blender render
+        run: |
+          ffmpeg -hide_banner -loglevel error -y \
+            -framerate 24 -start_number 1 \
+            -i output/blender_frames/frame_%04d.png \
+            -frames:v 360 -an -c:v libx264 -preset slow -crf 17 \
+            -pix_fmt yuv420p -profile:v high -movflags +faststart \
+            -color_primaries bt709 -color_trc bt709 -colorspace bt709 \
+            -metadata title="The World That Listens — Film III" \
+            -metadata comment="Blender Cycles CPU look-development render; not final master" \
+            output/film3_blender_cinematic_preview.mp4
+
+      - name: Build contact sheet
+        run: python tools/make_contact_sheet.py \
+          --frames output/blender_frames --out output/film3_blender_contact.png
+
+      - name: Upload Blender scene and audiovisual proof
         uses: actions/upload-artifact@v4
         with:
-          name: film3-first-slice-premium
+          name: film3-blender-native-preview
           path: |
             films/film3/output/first_slice_5.1.2.wav
             films/film3/output/first_slice_5.1.2.wav.json
-            films/film3/output/first_slice_premium.mp4
-            films/film3/output/first_slice_premium.mp4.json
+            films/film3/output/film3_blender_cinematic_preview.mp4
+            films/film3/output/film3_blender_contact.png
+            films/film3/output/blender_frames/film3_first_slice.blend
+            films/film3/output/blender_frames/render_manifest.json
           if-no-files-found: error
           retention-days: 7

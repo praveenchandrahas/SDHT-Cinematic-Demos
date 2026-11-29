@@ -15,16 +15,18 @@ The title is a poetic frame, not a claim that the world has literal awareness. S
 - `timeline.py` — executable timing source of truth.
 - `rig/reference-room-profile.json` — source-derived, explicitly unapproved geometry and channel map.
 - `sound/` — reference-profile-driven 3D VBAP and 15-second 8-channel PCM prototype.
-- `visual/cinematic_render.py` — CPU ray-cast procedural height-field renderer for the upgraded visual proof.
-- `visual/first_slice.py` — earlier low-cost schematic renderer, retained for comparison and test coverage.
+- `blender/build_first_slice.py` — native editable Blender scene and Cycles CPU frame renderer.
+- `blender/README.md` — Blender build instructions and scene notes.
+- `visual/cinematic_render.py` — earlier CPU ray-cast height-field proof, retained as a comparison renderer.
+- `visual/first_slice.py` — original low-cost schematic renderer, retained for comparison and tests.
 - `tests/` — timeline, room-profile, panner, and ray-cast renderer tests.
 - `first-slice/README.md` — vertical-slice scope and build instructions.
 
 ## Status
 
-**Pre-production / look development.** The 150-second timeline is a working draft. A 15-second 1280×720, 24 fps ray-cast visual proof and separate 8-channel PCM24 audio proof are available. The renderer tests and full production CI build must pass before the upgraded source is treated as reproducible. This is not the final edit, a Blender production scene, an HDR master, or approval of the actual room playback mapping.
+**Pre-production / look development.** The 150-second timeline is a working draft. A Blender-native Cycles CPU scene is now in source, with the first clean-checkout render being validated in CI. It is designed to produce a 15-second 1280×720, 24 fps frame sequence, an editable `.blend`, a separate 8-channel PCM24 audio proof, and a render manifest. This is not the final edit, a full 150-second production, an HDR master, or approval of the actual room playback mapping.
 
-The render now has a continuous 3D mineral terrain, a radial opening disturbance, a travelling pressure front that affects the same terrain, and a final contraction. It is a stronger material and camera test than the earlier contour illustration, but still requires real-screen critique and further art direction.
+The Blender scene now has a continuous mesh-based mineral basin, a radial opening disturbance, a Geometry Nodes pressure front, physically based rough rock shading, atmospheric scattering, foreground outcrops, moving mineral dust, and a camera contraction. It still requires frame-by-frame review and real-screen critique before its look is approved.
 
 ## Working constraints
 

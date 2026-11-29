@@ -6,9 +6,9 @@ This repository is the home for the films and short demonstrations. It is not a 
 
 ## Current state
 
-- Film III — The World That Listens: creative brief, timed storyboard, technical design, executable timeline, source-derived reference room profile, and a 15-second audiovisual proof.
-- The visual proof has been upgraded from a 2D contour treatment to a ray-cast 3D procedural mineral landscape at 1280×720, 24 fps.
-- The short sequence now tests a terrain-derived opening disturbance, the reveal of one continuous landscape, a travelling pressure front across that terrain, and contraction to the origin.
+- Film III — The World That Listens: creative brief, timed storyboard, technical design, executable timeline, source-derived reference room profile, and a Blender-native 15-second scene.
+- The Blender scene uses a 361×381 quad terrain, procedural basalt PBR material, Geometry Nodes wave deformation, volumetric atmosphere, area lighting, foreground outcrops, and a travelling dust front.
+- The intended CI deliverables are an editable `.blend`, 360-frame 1280×720 Cycles render, separate 8-channel PCM24 audio, contact sheet, and render manifest.
 - The matching 8-channel PCM24 audio remains a separate file so its layout is not hidden behind unverified playback metadata.
 - Film I and Film II remain source pointers; neither has been migrated.
 - The room profile and channel mapping remain reference-only until live channel identification is repeated through the actual playback chain.
@@ -45,9 +45,10 @@ From the Film III directory:
     python3 -m pip install -r requirements.txt
     python3 -m unittest discover -s tests -v
     python3 -m sound.first_slice --out output/first_slice_5.1.2.wav
-    python3 -m visual.cinematic_render --out output/first_slice_premium.mp4
+    blender --background --factory-startup --python blender/build_first_slice.py -- \\
+      --out-dir output/blender_frames --width 1280 --height 720 --samples 24
 
-The current planning timeline is 150 seconds at 24 fps and 48 kHz: 3,600 video frames and 7,200,000 audio samples. The rendered vertical slice is deliberately 15 seconds; it is not a claim that the full film has been produced.
+The current planning timeline is 150 seconds at 24 fps and 48 kHz: 3,600 video frames and 7,200,000 audio samples. The rendered vertical slice is deliberately 15 seconds; it is not a claim that the full film has been produced. The Blender script writes a native scene, frame sequence, and manifest.
 
 ## Asset and output policy
 

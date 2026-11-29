@@ -18,9 +18,10 @@ From `films/film3/`:
     python3 -m pip install -r requirements.txt
     python3 -m unittest discover -s tests -v
     python3 -m sound.first_slice --out output/first_slice_5.1.2.wav
-    python3 -m visual.cinematic_render --out output/first_slice_premium.mp4
+    blender --background --factory-startup --python blender/build_first_slice.py -- \\
+      --out-dir output/blender_frames --width 1280 --height 720 --fps 24 --samples 24
 
-The upgraded visual proof uses a CPU ray-cast procedural height field, world-space surface normals, directional shadow sampling, rough mineral shading, haze, sparse airborne particles, and a terrain-space pressure front. It is not a Blender production scene and does not yet produce scene-linear EXR or HDR masters.
+The Blender-native proof uses a 361×381 terrain mesh, a procedural Principled BSDF basalt material, Geometry Nodes for the expanding radial wave and travelling pressure front, a moving dust cloud, scattered outcrops, layered area lighting, and a world-volume atmosphere. It saves an editable `.blend` and renders a 360-frame PNG sequence with Cycles CPU and OpenImageDenoise. It remains an SDR look-development scene and does not yet produce a scene-linear EXR or HDR master. The earlier ray-cast renderer remains available as a faster comparison.
 
 The older `visual.first_slice` Pillow renderer remains available as a very low-cost schematic comparison.
 

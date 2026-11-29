@@ -35,12 +35,13 @@
 ## M3 — Visual proof and transition design
 
 **Work:**
-- test the recurring contour through at least three material states;
-- build the abstract-to-landscape transition;
-- establish a single coherent environment and camera grammar;
-- test darkness, highlight handling, atmosphere, and visual detail on the real screen.
+- build and render the Blender-native 3D terrain scene with the procedural basalt material;
+- test the expanding radial Geometry Nodes deformation and the later travelling pressure front;
+- establish the dust response, atmospheric lighting, camera grammar, and final contraction;
+- review the editable `.blend`, representative frames, and encoded 15-second clip;
+- test darkness, highlight handling, atmosphere, and material detail on the real screen.
 
-**Exit criteria:** the opening does not read as a generic visualiser; the scale transition feels like transformation rather than a dissolve; visual continuity survives at proxy resolution.
+**Exit criteria:** the opening does not read as a generic visualiser; the same terrain carries both disturbances; the pressure front reads as an environmental event rather than a graphic overlay; material and atmosphere hold up at normal viewing size.
 
 ## M4 — Production pipeline
 
