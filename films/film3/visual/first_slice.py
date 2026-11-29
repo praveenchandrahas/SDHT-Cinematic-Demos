@@ -42,7 +42,7 @@ def _landscape(t):
     pixels = np.empty((HEIGHT, WIDTH, 3), dtype=np.uint8)
     y = np.linspace(0.0, 1.0, HEIGHT, dtype=np.float32)[:, None]
     x = np.linspace(0.0, 1.0, WIDTH, dtype=np.float32)[None, :]
-    sky = y < 0.59
+    sky = np.broadcast_to(y < 0.59, (HEIGHT, WIDTH))
     pixels[:, :, 0] = np.clip(7 + 13 * y + 2 * np.sin(x * 4.0), 0, 255)
     pixels[:, :, 1] = np.clip(10 + 16 * y + 2 * np.sin(x * 3.0), 0, 255)
     pixels[:, :, 2] = np.clip(15 + 21 * y + 3 * np.sin(x * 3.0), 0, 255)

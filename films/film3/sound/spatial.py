@@ -65,7 +65,7 @@ class VBAPPanner:
 
     def pan(self, direction):
         """Return seven non-negative, power-normalised speaker gains."""
-        target = np.asarray(direction, dtype=np.float64)
+        target = np.array(direction, dtype=np.float64, copy=True)
         if target.shape != (3,) or not np.all(np.isfinite(target)):
             raise ValueError("target must be a finite 3D direction")
         norm = float(np.linalg.norm(target))
