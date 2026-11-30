@@ -47,19 +47,28 @@ jobs:
   render-chunks:
     needs: preflight-and-audio
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         include:
           - chunk: 0
             start: 1
-            end: 120
+            end: 60
           - chunk: 1
-            start: 121
-            end: 240
+            start: 61
+            end: 120
           - chunk: 2
+            start: 121
+            end: 180
+          - chunk: 3
+            start: 181
+            end: 240
+          - chunk: 4
             start: 241
+            end: 300
+          - chunk: 5
+            start: 301
             end: 360
     defaults:
       run:
