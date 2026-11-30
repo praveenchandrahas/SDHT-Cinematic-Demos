@@ -166,8 +166,9 @@ jobs:
             -metadata comment="Blender Cycles CPU look-development render; not final master" \
             output/film3_blender_cinematic_preview.mp4
       - name: Build contact sheet
-        run: python tools/make_contact_sheet.py \
-          --frames output/blender_frames --out output/film3_blender_contact.png
+        run: |
+          python tools/make_contact_sheet.py \
+            --frames output/blender_frames --out output/film3_blender_contact.png
       - name: Upload Blender scene and audiovisual proof
         uses: actions/upload-artifact@v4
         with:
