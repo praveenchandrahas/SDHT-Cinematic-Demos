@@ -1,6 +1,6 @@
 {
   "note": "Real thunder for the storm: CC0 field recordings from Freesound (no credit required). One per strike, in the order of T.STRIKES. The film uses the high-quality previews for drafts; the final mix should use the original files. 'gain' is relative to the loudest strike (the one overhead).",
-  "dir": "film2/sound/thunder",
+  "dir": "films/film2/sound/thunder",
   "strikes": [
     {
       "id": "397952",

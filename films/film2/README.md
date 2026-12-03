@@ -12,7 +12,8 @@ the rig's 5.1.2 layout. The plan, storyboard and decisions are in the project no
 - `sound/`: the mix, panned with Spatial-Lab's VBAP engine to the rig's speakers; `tools/fetch_thunder.py` fetches the
   CC0 thunder recordings it uses.
 - `assemble.py`: frames and mix to HDR10 and SDR files with chapters, and a report (missing frames, flashes).
-- `.github/workflows/film2.yml`: draft renders on GitHub's runners; it runs when `render.json` changes.
+- `.github/workflows/film2-render.yml` (at the repository root): draft renders on GitHub's runners. Manual for now:
+  `render.json` still names draft runs of the old repository, whose frames this one cannot download.
 - `cloud/`: the 15-minute GPU cost test (`gpu-test.sh`) and the final render (`render-film.sh`, `render_film.py`) on a
   rented NVIDIA GPU: checks the GPU and the disk first, resumes, checksums each finished scene, backs up to Google Drive
   as it goes, stops itself at the spending cap and stops its own instance at the end.
@@ -27,3 +28,14 @@ of US$6.50. The HDR10 and SDR files with the 8-channel 5.1.2 mix are in the
 
 The method, made general for anyone's film, is now its own repository:
 [Movie as Code](https://github.com/praveenchandrahas/Movie-as-Code). This film stays here as its showreel.
+
+## Where this came from
+
+Film II was written in [Software-Defined-Home-Theatre](https://github.com/praveenchandrahas/Software-Defined-Home-Theatre)
+under `film2/` and moved here on 2026-12-03 with its history (`git subtree`, from that repository's `main` at
+`fd84831`): `git log` in this repository shows the 44 commits that made it. Paths were then changed for the new home:
+the cloud scripts now clone this repository and run from `films/film2/`, `tools/fetch_thunder.py` writes to
+`films/film2/sound/thunder/`, and the VBAP engine the mix used from film I's `intro/` is now `sound/vbap.py`. Built
+from here, the mix is bit-identical to the one in the release. The final render itself ran from the old repository at commit `11cfe88`.
+The stock-scouting workflows (`film2-scout.yml`, `film2-orbit-scout.yml`) stayed behind: the finished film uses no
+stock footage.

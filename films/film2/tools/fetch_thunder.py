@@ -1,7 +1,7 @@
-"""Download the thunder recordings listed in film2/sound/thunder.json (Freesound high-quality previews, CC0).
+"""Download the thunder recordings listed in films/film2/sound/thunder.json (Freesound high-quality previews, CC0).
 
 Checks each page still says CC0 before downloading; refuses anything else.
-usage: python3 fetch_thunder.py [film2/sound/thunder.json]
+usage: python3 fetch_thunder.py [films/film2/sound/thunder.json]
 Prints a line per recording."""
 import json
 import os
@@ -12,11 +12,11 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from thunder_scout import get, licence  # noqa: E402
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")   # the repository root
 
 
 def main():
-    spec_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "film2/sound/thunder.json")
+    spec_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "films/film2/sound/thunder.json")
     spec = json.load(open(spec_path))
     out = os.path.join(ROOT, spec["dir"])
     os.makedirs(out, exist_ok=True)

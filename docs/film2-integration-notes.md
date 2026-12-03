@@ -56,4 +56,4 @@ The Film II README calls it a work in progress and describes the rendered scenes
 
 ## Provenance
 
-No Film II source code, assets, or render outputs have been copied into this repository in this commit. This document is a source review and implementation guide only.
+When this review was written, no Film II source had been copied into this repository. Film II has since been migrated with its history to `films/film2/` (2026-12-03), and its README now gives the 109-second duration. The review above describes the source as it stood on 2026-11-29.

@@ -234,7 +234,7 @@ def thunder(b, t0, az, el, k=None):
     here = os.path.dirname(os.path.abspath(__file__))
     spec = json.load(open(os.path.join(here, "thunder.json")))
     s = spec["strikes"][k] if k is not None and k < len(spec["strikes"]) else None
-    path = os.path.join(here, "..", "..", spec["dir"], s["id"] + ".mp3") if s else ""
+    path = os.path.join(here, "..", "..", "..", spec["dir"], s["id"] + ".mp3") if s else ""   # spec["dir"] is from the repository root
     if s and os.path.exists(path):
         print("storm: strike at %.1f s from recording %s (%s)" % (t0, s["id"], s["author"]))
         thunder_real(b, t0, az, el, load_recording(path), s["gain"])

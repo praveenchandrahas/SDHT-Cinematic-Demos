@@ -4,7 +4,7 @@
 # Frames land in /root/film2-render/frames/<scene>/; a scene is ready to pull when its DONE file exists.
 #
 # usage, on the instance (Claude runs this over SSH):
-#   curl -fsSL https://raw.githubusercontent.com/praveenchandrahas/Software-Defined-Home-Theatre/REF/film2/cloud/render-film.sh \
+#   curl -fsSL https://raw.githubusercontent.com/praveenchandrahas/SDHT-Cinematic-Demos/REF/films/film2/cloud/render-film.sh \
 #     | bash -s -- --price 0.35 --spent 0.29 [--samples 192] [--ref main] [--booted-min 3] \
 #       [--drive film2drive:SDHT/film2-render]
 # --drive: back up to Google Drive while rendering, then stop this instance at the end (no one needs to stay connected).
@@ -106,10 +106,10 @@ uv --version || { echo "!!! uv did not install"; exit 1; }
 
 step "fetching the film's code ($REF)"
 cd "$WORK" || exit 1
-[ -d sdht ] || git clone -q https://github.com/praveenchandrahas/Software-Defined-Home-Theatre.git sdht || { echo "!!! clone failed"; exit 1; }
+[ -d sdht ] || git clone -q https://github.com/praveenchandrahas/SDHT-Cinematic-Demos.git sdht || { echo "!!! clone failed"; exit 1; }
 cd sdht && git fetch -q origin "$REF" && git checkout -q FETCH_HEAD || { echo "!!! no such branch or commit: $REF"; exit 1; }
 git log -1 --format='   commit %h  %s'
-cd film2 || exit 1
+cd films/film2 || exit 1
 
 step "Python 3.13 and Blender 5.3 (428 MB; gives up under 3 MB/s)"
 [ -d .venv ] || uv venv -q -p 3.13 .venv >"$WORK/venv.log" 2>&1 || { echo "!!! venv failed"; exit 1; }

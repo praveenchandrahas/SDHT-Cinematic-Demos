@@ -4,9 +4,9 @@ import numpy as np
 from scipy import signal
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
-sys.path.insert(0, os.path.join(HERE, "..", "..", "intro"))
+sys.path.insert(0, HERE)
 import timeline as T          # noqa: E402
-from vbap import Vbap         # noqa: E402  (Spatial-Lab's engine, copied into intro/)
+from vbap import Vbap         # noqa: E402  (Spatial-Lab's engine, copied into sound/ from film I's intro/)
 
 FS = T.FS
 N = int(T.DUR * FS)

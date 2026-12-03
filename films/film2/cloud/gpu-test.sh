@@ -4,7 +4,7 @@
 # money spent every 5 seconds and stops itself at the time limit or at the film's spending cap, whichever comes first.
 #
 # usage, in the instance's terminal (PRICE is the $/hr Vast.ai shows for the instance):
-#   curl -fsSL https://raw.githubusercontent.com/praveenchandrahas/Software-Defined-Home-Theatre/main/film2/cloud/gpu-test.sh | bash -s -- --price PRICE
+#   curl -fsSL https://raw.githubusercontent.com/praveenchandrahas/SDHT-Cinematic-Demos/main/films/film2/cloud/gpu-test.sh | bash -s -- --price PRICE
 # options:
 #   --price 0.35       US$ per hour for this instance (required)
 #   --booted-min 3     minutes the instance ran before you started this (default 3)
@@ -101,12 +101,12 @@ uv --version || { echo "!!! uv did not install; see $WORK/uv.log"; exit 1; }
 step "fetching the film's code ($REF)"
 cd "$WORK" || exit 1
 if [ ! -d sdht ]; then
-  git clone -q https://github.com/praveenchandrahas/Software-Defined-Home-Theatre.git sdht || { echo "!!! git clone failed"; exit 1; }
+  git clone -q https://github.com/praveenchandrahas/SDHT-Cinematic-Demos.git sdht || { echo "!!! git clone failed"; exit 1; }
 fi
 cd sdht || exit 1
 git fetch -q origin "$REF" 2>/dev/null; git checkout -q "$REF" || { echo "!!! no such branch or commit: $REF"; exit 1; }
 git log -1 --format='   commit %h  %s'
-cd film2 || exit 1
+cd films/film2 || exit 1
 
 step "making a Python 3.13 environment"
 uv venv -q -p 3.13 .venv >"$WORK/venv.log" 2>&1 || { echo "!!! could not make a Python 3.13 environment; see $WORK/venv.log"; exit 1; }

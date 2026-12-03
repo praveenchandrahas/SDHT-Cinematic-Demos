@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Make Dolby Digital Plus (E-AC-3) test files, for a soundbar or player that takes nothing else.
-#   film2/eac3/make_eac3.sh SOURCE.mkv [OUTDIR] [ORDER]
+#   films/film2/eac3/make_eac3.sh SOURCE.mkv [OUTDIR] [ORDER]
 # SOURCE is any file whose first audio track is the multichannel mix; ORDER names its channels
 # (default: the film's 8-channel mix, FL,FR,FC,LFE,TFL,TFR,SL,SR; the 5.1.4 channel test is
 # FL,FR,FC,LFE,SL,SR,TFL,TFR,TSL,TSR). Heights it can carry: TFL/TFR (front) and TSL/TSR (rear/top side).
