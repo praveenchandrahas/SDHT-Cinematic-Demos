@@ -40,6 +40,16 @@ SCENES = {
 # (name, Pexels id, film start, film end, in-point in the clip[, white in nits / 100, cool grade, highlight boost in nits])
 # The orbit clip is NASA footage (id 30623 is NASA SVS's page for the station's 4K camera), fetched from archive.org.
 STOCK = []          # one continuous camera move cannot cut to footage (M1.3's clips: see stock.json and the plan doc)
+
+# Generated windows: a clip from a video model replaces a scene between two of its rendered frames, which the model
+# is given as its first and last frame (tools/anchors.py), so the shot stays continuous. The drop is not generated:
+# it is rendered as its own layer and composited on top. Each window's prompt, takes and chosen clip live in its
+# manifest. Design: "Generated joins between rendered scenes (Film II experiment)".
+GENERATED = [
+    dict(name="fall", t0=39.0, t1=43.0, over="sky",     # out of the cloud base, down to the river: the CG-looking stretch
+         xfade=(0.25, 0.0),                               # 6 frames blended in at the start; the end is the filled frame
+         layer="drop", manifest="gen/fall.json"),
+]
 # Candidate water clips and how their drops land (for tools/stock_events.py): (Pexels id, in-point, mode)
 WATER_CANDIDATES = [(16392053, 4.0, "point"), (16478161, 0.2, "novel")]
 
@@ -147,3 +157,20 @@ def aspect(t):
     x = (t - a) / (b - a)
     x = x * x * (3 - 2 * x)
     return 1 / ((1 - x) / SCOPE + x * 9 / 16)
+
+
+def _check_generated():
+    """A generated window sits inside its scene, clear of any join with another scene (where two layers already
+    crossfade), and is 3-10 s long (the first-and-last-frame range of the model it was designed for)."""
+    for g in GENERATED:
+        a, b, _ = SCENES[g["over"]]
+        if not (a <= g["t0"] < g["t1"] <= b):
+            raise ValueError("generated window %s (%.2f-%.2f s) is not inside scene %s" % (g["name"], g["t0"], g["t1"], g["over"]))
+        for name, (s0, s1, _) in SCENES.items():
+            if name != g["over"] and s0 < g["t1"] and g["t0"] < s1:
+                raise ValueError("generated window %s overlaps scene %s" % (g["name"], name))
+        if not 3.0 <= g["t1"] - g["t0"] <= 10.0:
+            raise ValueError("generated window %s is %.2f s; the model takes 3-10 s" % (g["name"], g["t1"] - g["t0"]))
+
+
+_check_generated()

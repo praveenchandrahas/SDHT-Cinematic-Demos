@@ -1,0 +1,42 @@
+{
+ "name": "fall",
+ "model": "gemini-omni-1.2-flash",
+ "prompt": "Photoreal aerial shot looking straight down, one continuous 4-second take with no cuts. The camera falls vertically out of the base of a rain cloud at dusk, towards a narrow river that winds through a patchwork of wet farm fields, hedgerows and dark copses, in light rain. The ground rushes closer, faster and faster, the river widening until it fills the frame; in the last moment the camera plunges into the river's grey surface and the shot ends on flat grey water filling the whole frame. Overcast and dim, muted greens and browns, no sun. No people, animals, birds, vehicles, buildings, roads, text or foreground objects. Sound: rain and wind only, no music, no dialogue.",
+ "takes": [],
+ "chosen": null,
+ "anchors": {
+  "first": {
+   "scene": "sky",
+   "frame": 294,
+   "film_time": 39.0,
+   "exr": "sky_cycles_0294.exr",
+   "exr_sha256": "0739f11ce8ab28a0ebf14923ed5b317fdaaad06f96f436a8d3bf683be8f6dbec",
+   "png": "fall-first.png",
+   "png_sha256": "a6687bbd93c7d9025cb87a83d758403b00a1995287253b440320c9ca92a99bab",
+   "drop_removed": true,
+   "drop_pixels": 1571
+  },
+  "last": {
+   "scene": "sky",
+   "frame": 390,
+   "film_time": 43.0,
+   "exr": "sky_cycles_0390.exr",
+   "exr_sha256": "adeb9f24e676f50bc1e6c9f42969859637f751f3f3a066a30e2126695ae0cc29",
+   "png": "fall-last.png",
+   "png_sha256": "9939ec8b550db441abb3f0bb293d0e2945625c0f86dd1438b1ab5de59fae2061",
+   "drop_removed": true,
+   "drop_pixels": 3722
+  }
+ },
+ "request": {
+  "duration": "4s",
+  "resolution": "1080p",
+  "aspect_ratio": "16:9",
+  "input": [
+   "anchors.first.png",
+   "anchors.last.png"
+  ]
+ },
+ "budget_usd": 1.0,
+ "spent_usd": 0.0
+}
