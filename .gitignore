@@ -30,3 +30,6 @@ tmp/
 .cache/
 .DS_Store
 Thumbs.db
+
+# Film II (thunder recordings fetched at build time; CC0, not stored)
+films/film2/sound/thunder/

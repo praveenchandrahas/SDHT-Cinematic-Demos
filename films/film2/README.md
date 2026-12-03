@@ -1,9 +1,41 @@
-# Film II — Wavefront: One Drop
+# Wavefront film II: One Drop
 
-The current Film II source remains in the original SDHT repository under the film2 directory.
+A 109 second showcase of the whole rig in one continuous camera shot: a drop of light leaves the screen, rises through
+the night rain into a storm, falls with the rain into a river, runs down a gorge to the sea at sunset, climbs to the
+edge of space at sunrise and dives home to the screen; then the Wavefront title. Picture in HDR10, sound pre-panned to
+the rig's 5.1.2 layout. The plan, storyboard and decisions are in the project notes; this folder holds the code.
 
-This directory is a placeholder for a future, deliberate migration. No source files or assets have been copied here. The current Film II README describes a work in progress and rough feasibility prototypes; do not describe it as a finished film until its rendered and mastered state has been verified.
+- `timeline.py`: every time, position and level picture and sound share. Scenes overlap where the frame is filled
+  (dark, cloud, spray, haze) and `assemble.py` crossfades them there (the hidden joins).
+- `blender/`: the scenes as Python scripts for Blender (`bpy` 5.3), rendered to scene-linear EXR (1.0 = 100 nits).
+  `python3 blender/render.py sky --frames 20 --res 640x360 --samples 32 --out out` renders one small frame.
+- `sound/`: the mix, panned with Spatial-Lab's VBAP engine to the rig's speakers; `tools/fetch_thunder.py` fetches the
+  CC0 thunder recordings it uses.
+- `assemble.py`: frames and mix to HDR10 and SDR files with chapters, and a report (missing frames, flashes).
+- `.github/workflows/film2-render.yml` (at the repository root): draft renders on GitHub's runners. Manual for now:
+  `render.json` still names draft runs of the old repository, whose frames this one cannot download.
+- `cloud/`: the 15-minute GPU cost test (`gpu-test.sh`) and the final render (`render-film.sh`, `render_film.py`) on a
+  rented NVIDIA GPU: checks the GPU and the disk first, resumes, checksums each finished scene, backs up to Google Drive
+  as it goes, stops itself at the spending cap and stops its own instance at the end.
+- `rig/rattle_sweep.py`: bass bursts at rising frequency and level, to find what rattles. `rig/grade_test.py`: frames at
+  three mastering choices, to pick the grade for the projector.
 
-Source: https://github.com/praveenchandrahas/Software-Defined-Home-Theatre/tree/main/film2
+Status (2026-12-03): rendered. The final 1920 x 1080 picture (Cycles at 192 samples, Eevee at 64 for the room and the
+landing) took about 7.5 hours on one rented RTX 4090 and cost about US$2.94 (US$3.25 with the GPU tests), under a cap
+of US$6.50. The HDR10 and SDR files with the 8-channel 5.1.2 mix are in the
+[film2-v1 release](https://github.com/praveenchandrahas/SDHT-Cinematic-Demos/releases/tag/film2-v1). The gorge was
+8x slower than the other scenes on the GPU until its Ambient Occlusion node was removed (see `blender/scenes/gorge.py`).
 
-See the Film2 integration notes in the docs directory for the source review that informed Film III.
+The method, made general for anyone's film, is now its own repository:
+[Movie as Code](https://github.com/praveenchandrahas/Movie-as-Code). This film stays here as its showreel.
+
+## Where this came from
+
+Film II was written in [Software-Defined-Home-Theatre](https://github.com/praveenchandrahas/Software-Defined-Home-Theatre)
+under `film2/` and moved here on 2026-12-03 with its history (`git subtree`, from that repository's `main` at
+`fd84831`): `git log` in this repository shows the 44 commits that made it. Paths were then changed for the new home:
+the cloud scripts now clone this repository and run from `films/film2/`, `tools/fetch_thunder.py` writes to
+`films/film2/sound/thunder/`, and the VBAP engine the mix used from film I's `intro/` is now `sound/vbap.py`. Built
+from here, the mix is bit-identical to the one in the release. The final render itself ran from the old repository at commit `11cfe88`.
+The stock-scouting workflows (`film2-scout.yml`, `film2-orbit-scout.yml`) stayed behind: the finished film uses no
+stock footage.
