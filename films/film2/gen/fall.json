@@ -2,7 +2,122 @@
  "name": "fall",
  "model": "gemini-omni-1.2-flash",
  "prompt": "Photoreal aerial shot looking straight down, one continuous 4-second take with no cuts. The camera falls vertically out of the base of a rain cloud at dusk, towards a narrow river that winds through a patchwork of wet farm fields, hedgerows and dark copses, in light rain. The ground rushes closer, faster and faster, the river widening until it fills the frame; in the last moment the camera plunges into the river's grey surface and the shot ends on flat grey water filling the whole frame. Overcast and dim, muted greens and browns, no sun. No people, animals, birds, vehicles, buildings, roads, text or foreground objects. Sound: rain and wind only, no music, no dialogue.",
- "takes": [],
+ "takes": [
+  {
+   "id": "t1",
+   "file": "Camera_falling_into_river_79901440_1080p.mp4",
+   "sha256": "69eb993c42b3f24064568746365a3e0f03daf04eceecc4c77650b5afe1e4fc50",
+   "bytes": 8126621,
+   "via": "Google Flow (Frames mode), user account credits",
+   "model": "Veo 3.1 - Quality",
+   "requested": "2026-12-03",
+   "settings": {
+    "aspect_ratio": "16:9",
+    "duration_s": 7.85,
+    "resolution": "1080p (download)",
+    "fps": 24,
+    "audio": true
+   },
+   "prompt_note": "approved prompt without the Sound line",
+   "cost_usd_estimate": 0.0,
+   "verdict": "reject (closest): ends match; but the camera tilts from straight down to an oblique view with a horizon mid-shot, the middle is much brighter and greener than the dim rendered fall, and it shows a splash and underwater frames before the grey",
+   "review": {
+    "probe": {
+     "width": 1920,
+     "height": 1080,
+     "fps": 24.0,
+     "frames": 188,
+     "duration": 7.85,
+     "audio": true
+    },
+    "ends": {
+     "first_stops": 0.252,
+     "first_ssim": 0.993,
+     "last_stops": 0.068,
+     "last_ssim": 0.998
+    },
+    "retime": 1.948,
+    "zoom": {
+     "rendered_in": 0.0,
+     "take_in": 0.0,
+     "rendered_out": 0.0,
+     "take_out": 0.0,
+     "ratio_in": null,
+     "ratio_out": null
+    },
+    "flicker": {
+     "take_max_step_nits": 4.67,
+     "rendered_max_step_nits": 4.71
+    },
+    "flashes_per_s": 0.5,
+    "pass": {
+     "first_end": false,
+     "last_end": true,
+     "motion_in": false,
+     "motion_out": true,
+     "flicker": true,
+     "flashes": true
+    }
+   }
+  },
+  {
+   "id": "t2",
+   "file": "Camera_falling_into_river_b39f20ad_1080p.mp4",
+   "sha256": "5bfbaa770c9ec2703aad225958f4ad48d1ecc0936fa1a066a4f92e467774e20f",
+   "bytes": 7185527,
+   "via": "Google Flow (Frames mode), user account credits",
+   "model": "Veo 3.1 - Quality",
+   "requested": "2026-12-03",
+   "settings": {
+    "aspect_ratio": "16:9",
+    "duration_s": 7.85,
+    "resolution": "1080p (download)",
+    "fps": 24,
+    "audio": true
+   },
+   "prompt_note": "approved prompt without the Sound line",
+   "cost_usd_estimate": 0.0,
+   "verdict": "reject: same tilt to the horizon and brightening; ends on a horizon over the water, not the flat grey impact frame (last end 0.64 stops off)",
+   "review": {
+    "probe": {
+     "width": 1920,
+     "height": 1080,
+     "fps": 24.0,
+     "frames": 188,
+     "duration": 7.85,
+     "audio": true
+    },
+    "ends": {
+     "first_stops": 0.283,
+     "first_ssim": 0.992,
+     "last_stops": 0.643,
+     "last_ssim": 0.871
+    },
+    "retime": 1.948,
+    "zoom": {
+     "rendered_in": 0.0,
+     "take_in": 0.0,
+     "rendered_out": 0.0,
+     "take_out": 0.0,
+     "ratio_in": null,
+     "ratio_out": null
+    },
+    "flicker": {
+     "take_max_step_nits": 7.25,
+     "rendered_max_step_nits": 4.71
+    },
+    "flashes_per_s": 0.0,
+    "pass": {
+     "first_end": false,
+     "last_end": false,
+     "motion_in": false,
+     "motion_out": true,
+     "flicker": false,
+     "flashes": true
+    }
+   }
+  }
+ ],
  "chosen": null,
  "anchors": {
   "first": {
@@ -38,5 +153,9 @@
   ]
  },
  "budget_usd": 1.0,
- "spent_usd": 0.0
+ "spent_usd": 0.0,
+ "generator_note": "Gemini API refused (free tier: 0 Omni requests/day); takes made in Flow instead.",
+ "notes": [
+  "gen_review zoom measure reads 0 on these dark, soft frames (rendered too): not yet usable; motion judged from the sheets"
+ ]
 }
