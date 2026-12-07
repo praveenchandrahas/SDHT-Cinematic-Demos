@@ -33,3 +33,6 @@ Thumbs.db
 
 # Film II (thunder recordings fetched at build time; CC0, not stored)
 films/film2/sound/thunder/
+
+# Showcase reel (text-to-speech model fetched by get-voice-model.sh; not stored)
+films/showcase/models/
